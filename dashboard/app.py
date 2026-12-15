@@ -21,38 +21,117 @@ from radar.storage import load_jobs, load_runs  # noqa: E402
 
 st.set_page_config(page_title="Radar de Vagas Tech", page_icon="🛰️", layout="wide")
 
-ACCENT = "#22D3EE"
+# identidade "radar": verde fósforo + âmbar sobre preto, com tons de apoio frios
+ACCENT = "#A3E635"      # verde fósforo
+AMBER = "#F59E0B"
+TEAL = "#2DD4BF"
+CORAL = "#FB7185"
+MUTED = "#4B5563"
 CATEGORY_COLORS = {
-    "Linguagens": "#22D3EE", "Front-end": "#A78BFA", "Back-end": "#60A5FA", "Mobile": "#F472B6",
-    "Bancos de dados": "#FBBF24", "Dados & BI": "#34D399", "IA & ML": "#F87171", "Cloud": "#38BDF8",
-    "DevOps & Infra": "#FB923C", "Qualidade & Testes": "#A3E635", "Práticas": "#94A3B8", "Ferramentas": "#CBD5E1",
+    "Linguagens": "#A3E635", "Front-end": "#2DD4BF", "Back-end": "#84CC16", "Mobile": "#FB7185",
+    "Bancos de dados": "#F59E0B", "Dados & BI": "#FACC15", "IA & ML": "#F97316", "Cloud": "#5EEAD4",
+    "DevOps & Infra": "#FDBA74", "Qualidade & Testes": "#BEF264", "Práticas": "#9CA3AF", "Ferramentas": "#6B7280",
 }
 SOURCE_LABEL = {"gupy": "Gupy", "remotive": "Remotive", "github": "GitHub (vagas BR)"}
 
-st.markdown("""
+def html(markup: str) -> None:
+    """Renderiza HTML/CSS. O markdown do Streamlit transforma linhas em branco ou recuadas
+    em texto comum, então tudo vai numa sequência de linhas sem recuo e sem linhas vazias."""
+    st.markdown("\n".join(line.strip() for line in markup.splitlines() if line.strip()), unsafe_allow_html=True)
+
+
+html("""
 <style>
-.block-container {padding-top: 1.5rem; max-width: 1350px;}
-[data-testid="stMetric"] {background: #111A2E; border: 1px solid #1E2A44; border-radius: 16px; padding: 14px 16px;}
-[data-testid="stMetricLabel"] p {color: #8EA0BF; font-weight: 600;}
-[data-testid="stMetricValue"] {font-size: 1.7rem;}
-.hero h1 {margin: 0; font-size: 2.1rem;}
-.hero p {color: #8EA0BF; margin: .25rem 0 0;}
-.pill {display: inline-block; background: rgba(34,211,238,.12); color: #67E8F9; border: 1px solid rgba(34,211,238,.35);
-       border-radius: 999px; padding: 3px 11px; font-size: .8rem; font-weight: 600; margin: .6rem .4rem 0 0;}
-.job {background: #111A2E; border: 1px solid #1E2A44; border-radius: 16px; padding: 14px 18px; margin-bottom: 10px;}
-.job:hover {border-color: #22D3EE;}
-.job h4 {margin: 0 0 2px; font-size: 1.02rem;}
-.job .meta {color: #8EA0BF; font-size: .85rem;}
-.score {float: right; font-weight: 800; font-size: 1.25rem; color: #22D3EE;}
-.chip {display: inline-block; font-size: .72rem; padding: 2px 8px; border-radius: 999px; margin: 6px 4px 0 0;}
-.ok {background: rgba(52,211,153,.14); color: #6EE7B7;}
-.miss {background: rgba(248,113,113,.12); color: #FCA5A5;}
-.neutral {background: #1E2A44; color: #CBD5E1;}
-.bar {height: 6px; background: #1E2A44; border-radius: 99px; margin-top: 8px; overflow: hidden;}
-.bar div {height: 100%; background: linear-gradient(90deg, #22D3EE, #A78BFA);}
-a.joblink {color: #67E8F9; text-decoration: none; font-weight: 600;}
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&display=swap');
+:root {--bg:#06080A; --panel:#0C1110; --line:#1A2420; --lime:#A3E635; --amber:#F59E0B; --dim:#7C8A83; --text:#E5F2E9;}
+html, body, [data-testid="stAppViewContainer"] {
+  background:
+    radial-gradient(1200px 500px at 15% -10%, rgba(163,230,53,.07), transparent 60%),
+    linear-gradient(rgba(163,230,53,.035) 1px, transparent 1px) 0 0/34px 34px,
+    linear-gradient(90deg, rgba(163,230,53,.035) 1px, transparent 1px) 0 0/34px 34px,
+    var(--bg) !important;
+  font-family: 'Space Grotesk', sans-serif;
+}
+[data-testid="stHeader"] {background: transparent;}
+.block-container {padding-top: 1.2rem; max-width: 1380px;}
+h1, h2, h3, h4 {font-family: 'Space Grotesk', sans-serif; letter-spacing: -.01em;}
+
+/* sidebar */
+[data-testid="stSidebar"] {background: #080C0B; border-right: 1px solid var(--line);}
+[data-testid="stSidebar"] h2 {font-family: 'JetBrains Mono', monospace; font-size: .95rem; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--lime);}
+
+/* hero com radar */
+.hero {display: flex; align-items: center; gap: 28px; padding: 22px 26px; margin-bottom: 18px;
+  border: 1px solid var(--line); border-radius: 4px; background: linear-gradient(120deg, rgba(12,17,16,.95), rgba(8,12,11,.85));
+  position: relative; overflow: hidden;}
+.hero::after {content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px);}
+.radar {width: 118px; height: 118px; flex: 0 0 118px; border-radius: 50%; position: relative;
+  background: radial-gradient(circle, transparent 0 22%, rgba(163,230,53,.25) 22.5% 23%, transparent 23.5% 47%,
+              rgba(163,230,53,.25) 47.5% 48%, transparent 48.5% 72%, rgba(163,230,53,.25) 72.5% 73%, transparent 73.5%),
+              #07100A;
+  border: 1px solid rgba(163,230,53,.45); box-shadow: 0 0 30px rgba(163,230,53,.15) inset, 0 0 22px rgba(163,230,53,.08);}
+.radar::before {content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(163,230,53,.55), rgba(163,230,53,0) 70deg, transparent 360deg);
+  animation: sweep 3.2s linear infinite;}
+.radar::after {content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(163,230,53,.25);
+  box-shadow: 0 0 0 0 transparent;}
+.blip {position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--amber);
+  box-shadow: 0 0 10px var(--amber); animation: blink 3.2s ease-in-out infinite;}
+@keyframes sweep {to {transform: rotate(360deg);}}
+@keyframes blink {0%, 100% {opacity: .15;} 45% {opacity: 1;}}
+.eyebrow {font-family: 'JetBrains Mono', monospace; font-size: .74rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--lime); margin-bottom: 6px;}
+.eyebrow .live {display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--lime);
+  box-shadow: 0 0 8px var(--lime); margin-right: 8px; animation: blink 1.6s infinite;}
+.hero h1 {margin: 0; font-size: 2.35rem; font-weight: 700; color: var(--text);}
+.hero h1 span {color: var(--lime);}
+.hero p {color: var(--dim); margin: .3rem 0 0; max-width: 760px;}
+.tag {display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: .74rem; color: var(--amber);
+  border: 1px solid rgba(245,158,11,.4); padding: 3px 9px; margin: 12px 8px 0 0; border-radius: 2px;}
+
+/* KPIs em estilo instrumento */
+.kpis {display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 8px;}
+.kpi {position: relative; background: var(--panel); border: 1px solid var(--line); padding: 14px 16px 12px; border-radius: 3px;}
+.kpi::before, .kpi::after {content: ""; position: absolute; width: 10px; height: 10px; border-color: var(--lime); border-style: solid;}
+.kpi::before {top: -1px; left: -1px; border-width: 2px 0 0 2px;}
+.kpi::after {bottom: -1px; right: -1px; border-width: 0 2px 2px 0;}
+.kpi .k {font-family: 'JetBrains Mono', monospace; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--dim);}
+.kpi .v {font-family: 'JetBrains Mono', monospace; font-size: 1.85rem; font-weight: 800; color: var(--text); margin-top: 4px;}
+.kpi .meter {height: 3px; background: #18211D; margin-top: 8px;}
+.kpi .meter div {height: 100%; background: var(--lime); box-shadow: 0 0 8px rgba(163,230,53,.6);}
+@media (max-width: 900px) {.kpis {grid-template-columns: repeat(2, 1fr);} .radar {display: none;}}
+
+/* abas */
+.stTabs [data-baseweb="tab-list"] {gap: 4px; border-bottom: 1px solid var(--line);}
+.stTabs [data-baseweb="tab"] {font-family: 'JetBrains Mono', monospace; font-size: .8rem; letter-spacing: .06em;
+  text-transform: uppercase; padding: 8px 14px; color: var(--dim);}
+.stTabs [aria-selected="true"] {color: var(--lime) !important; background: rgba(163,230,53,.07);}
+.stTabs [data-baseweb="tab-highlight"] {background: var(--lime);}
+
+/* painéis dos gráficos */
+[data-testid="stPlotlyChart"] {background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 6px 4px;}
+
+/* cartões de vaga */
+.job {background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--lime); border-radius: 3px;
+  padding: 14px 18px; margin-bottom: 10px; transition: border-color .15s, transform .15s;}
+.job:hover {border-color: rgba(163,230,53,.6); transform: translateX(2px);}
+.job h4 {margin: 0 0 2px; font-size: 1.02rem; color: var(--text);}
+.job .meta {color: var(--dim); font-size: .85rem;}
+.score {float: right; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1.3rem; color: var(--lime);
+  text-shadow: 0 0 12px rgba(163,230,53,.45);}
+.chip {display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: .7rem; padding: 2px 8px;
+  border-radius: 2px; margin: 6px 4px 0 0;}
+.ok {background: rgba(163,230,53,.1); color: #BEF264; border: 1px solid rgba(163,230,53,.3);}
+.miss {background: rgba(251,113,133,.08); color: #FDA4AF; border: 1px solid rgba(251,113,133,.28);}
+.neutral {background: #18211D; color: #CBD5E1;}
+.bar {height: 4px; background: #18211D; margin-top: 10px; overflow: hidden;}
+.bar div {height: 100%; background: linear-gradient(90deg, var(--lime), var(--amber));}
+a.joblink {font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: var(--amber); text-decoration: none; letter-spacing: .05em;}
+a.joblink:hover {text-decoration: underline;}
 </style>
-""", unsafe_allow_html=True)
+""")
 
 
 def num(v: float, dec: int = 0) -> str:
@@ -72,8 +151,12 @@ def money(v: float, cur: str = "BRL") -> str:
 
 def chart(fig, height: int = 380) -> None:
     fig.update_layout(height=height, template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                      margin=dict(l=10, r=10, t=44, b=10), font=dict(size=13), title_font=dict(size=15),
-                      legend=dict(orientation="h", y=-0.18))
+                      margin=dict(l=12, r=16, t=48, b=10), font=dict(family="JetBrains Mono, monospace", size=12, color="#C9D6CF"),
+                      title_font=dict(family="Space Grotesk, sans-serif", size=15, color="#E5F2E9"),
+                      legend=dict(orientation="h", y=-0.18), bargap=0.32,
+                      hoverlabel=dict(bgcolor="#0C1110", bordercolor="#A3E635", font_family="JetBrains Mono"))
+    fig.update_xaxes(gridcolor="#16201C", zerolinecolor="#1F2B26", linecolor="#1F2B26")
+    fig.update_yaxes(gridcolor="#16201C", zerolinecolor="#1F2B26", linecolor="#1F2B26")
     try:
         st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
     except Exception:
@@ -126,29 +209,43 @@ jobs = A.apply_filters(jobs_all, skills_all, f)
 
 # ------------------------------------------------------------------ cabeçalho
 k = A.kpis(jobs)
-st.markdown(
-    f"""<div class="hero"><h1>🛰️ Radar de Vagas Tech</h1>
-    <p>O mercado de tecnologia em dados: o que as empresas estão pedindo, quanto pagam e quais vagas combinam com você.</p>
-    <span class="pill">{num(len(jobs_all))} vagas no histórico</span>
-    <span class="pill">{len(jobs_all['source'].unique())} fontes</span>
-    <span class="pill">atualizado a cada coleta</span></div>""",
-    unsafe_allow_html=True,
+last_run = f"{pd.to_datetime(runs.iloc[0]['finished_at']):%d/%m %H:%M} UTC" if not runs.empty else "–"
+html(
+    f"""<div class="hero">
+      <div class="radar"><span class="blip" style="left:68%;top:30%"></span>
+        <span class="blip" style="left:28%;top:62%;animation-delay:1.1s"></span>
+        <span class="blip" style="left:58%;top:74%;animation-delay:2.2s"></span></div>
+      <div><div class="eyebrow"><span class="live"></span>varredura ativa · última coleta {last_run}</div>
+        <h1>Radar de Vagas <span>Tech</span></h1>
+        <p>O mercado de tecnologia em dados: o que as empresas estão pedindo, quanto pagam e quais vagas combinam com você.</p>
+        <span class="tag">{num(len(jobs_all))} vagas no histórico</span><span class="tag">{len(jobs_all['source'].unique())} fontes</span>
+        <span class="tag">gupy · remotive · github</span></div>
+    </div>"""
 )
-st.write("")
 
 if jobs.empty:
     st.warning("Nenhuma vaga com esses filtros.")
     st.stop()
 
-c = st.columns(5)
-c[0].metric("Vagas", num(k["jobs"]))
-c[1].metric("Empresas", num(k["companies"]))
-c[2].metric("Remotas", pct(k["remote_share"]))
-c[3].metric("Informam salário", pct(k["salary_share"]))
-c[4].metric("Pedem inglês", pct(k["english_share"]))
+
+def kpi(label: str, value: str, share: float | None = None) -> str:
+    meter = f'<div class="meter"><div style="width:{max(2, 100 * share):.0f}%"></div></div>' if share is not None else ""
+    return f'<div class="kpi"><div class="k">{label}</div><div class="v">{value}</div>{meter}</div>'
+
+
+st.markdown(
+    '<div class="kpis">'
+    + kpi("Vagas", num(k["jobs"]), k["jobs"] / max(1, len(jobs_all)))
+    + kpi("Empresas", num(k["companies"]))
+    + kpi("Remotas", pct(k["remote_share"]), k["remote_share"])
+    + kpi("Informam salário", pct(k["salary_share"]), k["salary_share"])
+    + kpi("Pedem inglês", pct(k["english_share"]), k["english_share"])
+    + "</div>",
+    unsafe_allow_html=True,
+)
 
 tab_panorama, tab_skills, tab_salary, tab_me, tab_jobs = st.tabs(
-    ["📊 Panorama", "🔥 Tecnologias em alta", "💰 Salários", "🎯 Vagas para mim", "🔎 Explorar vagas"])
+    ["Panorama", "Tecnologias em alta", "Salários", "Vagas para mim", "Explorar vagas"])
 
 # ================================================================== PANORAMA
 with tab_panorama:
@@ -162,19 +259,19 @@ with tab_panorama:
     with right:
         d = A.distribution(jobs, "remote_type")
         fig = px.pie(d, names="remote_type", values="jobs", hole=0.6, title="Modalidade de trabalho",
-                     color_discrete_sequence=["#22D3EE", "#A78BFA", "#FBBF24", "#64748B"])
+                     color_discrete_sequence=[ACCENT, TEAL, AMBER, MUTED])
         chart(fig)
 
     left, right = st.columns(2)
     with left:
         d = A.distribution(jobs[jobs["state"] != A.NA], "state").head(12).sort_values("jobs")
         fig = px.bar(d, x="jobs", y="state", orientation="h", title="Estados com mais vagas (não remotas)",
-                     labels={"state": "", "jobs": "vagas"}, color_discrete_sequence=["#A78BFA"])
+                     labels={"state": "", "jobs": "vagas"}, color_discrete_sequence=[AMBER])
         chart(fig)
     with right:
         d = A.distribution(jobs, "contract")
         fig = px.bar(d, x="contract", y="jobs", title="Tipo de contrato", text=d["share"].map(pct),
-                     labels={"contract": "", "jobs": "vagas"}, color_discrete_sequence=["#34D399"])
+                     labels={"contract": "", "jobs": "vagas"}, color_discrete_sequence=[TEAL])
         fig.update_traces(textposition="outside", cliponaxis=False)
         chart(fig)
 
@@ -183,7 +280,7 @@ with tab_panorama:
     daily["source"] = daily["source"].map(SOURCE_LABEL)
     fig = px.bar(daily, x="published_day", y="jobs", color="source", title="Vagas publicadas por dia (últimos 60 dias)",
                  labels={"published_day": "", "jobs": "vagas", "source": "Fonte"},
-                 color_discrete_sequence=["#22D3EE", "#A78BFA", "#FBBF24"])
+                 color_discrete_sequence=[ACCENT, AMBER, TEAL])
     chart(fig, 340)
 
 # ================================================================== SKILLS
@@ -202,7 +299,7 @@ with tab_skills:
     with left:
         heat = A.skills_by_seniority(skills_all, jobs, 15)
         if not heat.empty and heat.shape[1] > 0:
-            fig = px.imshow(heat, color_continuous_scale=["#0B1220", "#155E75", "#22D3EE"], aspect="auto",
+            fig = px.imshow(heat, color_continuous_scale=["#0A0F0D", "#3F6212", "#A3E635"], aspect="auto",
                             text_auto=".0%", title="O que cada nível precisa saber",
                             labels={"x": "", "y": "", "color": "% das vagas"})
             fig.update_layout(coloraxis_showscale=False)
@@ -214,7 +311,7 @@ with tab_skills:
             co = A.co_occurrence(skills_all, jobs, chosen, 12).sort_values("share")
             fig = px.bar(co, x="share", y="skill", orientation="h", text=co["share"].map(pct),
                          title=f"…{chosen} também costuma pedir", labels={"share": "", "skill": ""},
-                         color_discrete_sequence=["#A78BFA"])
+                         color_discrete_sequence=[AMBER])
             fig.update_traces(textposition="outside", cliponaxis=False)
             fig.update_xaxes(tickformat=".0%")
             chart(fig, 470)
@@ -237,7 +334,7 @@ with tab_salary:
             if not sk.empty:
                 fig = px.bar(sk, x="median", y="skill", orientation="h", title="Mediana salarial por tecnologia (R$)",
                              text=sk["median"].map(lambda v: money(v)), labels={"median": "R$/mês", "skill": ""},
-                             color_discrete_sequence=["#34D399"])
+                             color_discrete_sequence=[TEAL])
                 fig.update_traces(textposition="outside", cliponaxis=False)
                 chart(fig, 430)
             else:
@@ -249,7 +346,7 @@ with tab_salary:
     if len(usd) >= 3:
         fig = px.box(usd, x="seniority", y="salary_mid", points="all", hover_data=["title", "company"],
                      title="Vagas internacionais remotas: salário mensal (US$)",
-                     labels={"seniority": "", "salary_mid": "US$/mês"}, color_discrete_sequence=["#A78BFA"])
+                     labels={"seniority": "", "salary_mid": "US$/mês"}, color_discrete_sequence=[AMBER])
         chart(fig, 380)
 
 # ================================================================== PARA MIM
@@ -299,7 +396,7 @@ with tab_me:
                 g = gaps.sort_values("share")
                 fig = px.bar(g, x="share", y="skill", orientation="h", text=g["share"].map(pct),
                              title="Aparecem nas vagas compatíveis e faltam no currículo",
-                             labels={"share": "", "skill": ""}, color_discrete_sequence=["#F87171"])
+                             labels={"share": "", "skill": ""}, color_discrete_sequence=[CORAL])
                 fig.update_traces(textposition="outside", cliponaxis=False)
                 fig.update_xaxes(tickformat=".0%")
                 chart(fig, 420)

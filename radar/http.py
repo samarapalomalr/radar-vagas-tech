@@ -34,6 +34,16 @@ class HttpClient:
         resp.raise_for_status()
         return resp.json()
 
+    def get_text(self, url: str, params: dict | None = None) -> str:
+        wait = self.delay - (time.monotonic() - self._last)
+        if wait > 0:
+            time.sleep(wait)
+        resp = self.session.get(url, params=params, timeout=self.timeout)
+        self._last = time.monotonic()
+        resp.raise_for_status()
+        resp.encoding = resp.encoding or "utf-8"
+        return resp.text
+
 
 def save_raw(source: str, payload: Any) -> Path:
     """Guarda a resposta bruta da coleta (útil para auditoria e reprocessamento)."""

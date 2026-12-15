@@ -1,9 +1,9 @@
 [theme]
 base = "dark"
-primaryColor = "#22D3EE"
-backgroundColor = "#0B1220"
-secondaryBackgroundColor = "#111A2E"
-textColor = "#E6EDF7"
+primaryColor = "#A3E635"
+backgroundColor = "#06080A"
+secondaryBackgroundColor = "#0C1110"
+textColor = "#E5F2E9"
 font = "sans serif"
 
 [server]
