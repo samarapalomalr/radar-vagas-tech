@@ -1,0 +1,76 @@
+[
+ {
+  "number": 12495,
+  "title": "[Remoto] Desenvolvedor Back-end Node.js na Zeta Pay",
+  "html_url": "https://github.com/backend-br/vagas/issues/12495",
+  "created_at": "2026-12-05T22:39:26Z",
+  "labels": [
+   {
+    "name": "PJ"
+   },
+   {
+    "name": "Sênior"
+   },
+   {
+    "name": "Remoto"
+   }
+  ],
+  "user": {
+   "login": "zeta"
+  },
+  "body": "## Requisitos\n- Node.js, TypeScript, PostgreSQL, Redis\n- Docker e Kubernetes\n## Salário\nR$ 12.000 a R$ 15.000"
+ },
+ {
+  "number": 12496,
+  "title": "[São Paulo/SP] Desenvolvedor Java Pleno - Eta Sistemas",
+  "html_url": "https://github.com/backend-br/vagas/issues/12496",
+  "created_at": "2026-12-04T10:00:00Z",
+  "labels": [
+   {
+    "name": "CLT"
+   },
+   {
+    "name": "Pleno"
+   },
+   {
+    "name": "Híbrido"
+   }
+  ],
+  "user": {
+   "login": "eta"
+  },
+  "body": "Java 17, Spring Boot, microsserviços, Kafka, SQL Server."
+ },
+ {
+  "number": 12497,
+  "title": "Atualiza README",
+  "html_url": "https://github.com/backend-br/vagas/pull/12497",
+  "created_at": "2026-12-04T11:00:00Z",
+  "labels": [],
+  "pull_request": {
+   "url": "x"
+  },
+  "body": ""
+ },
+ {
+  "number": 12498,
+  "title": "[Remoto] Desenvolvedor Python Pleno na Empresa Alfa",
+  "html_url": "https://github.com/backend-br/vagas/issues/12498",
+  "created_at": "2026-12-03T10:00:00Z",
+  "labels": [
+   {
+    "name": "CLT"
+   },
+   {
+    "name": "Pleno"
+   },
+   {
+    "name": "Remoto"
+   }
+  ],
+  "user": {
+   "login": "alfa"
+  },
+  "body": "Python, Django e PostgreSQL"
+ }
+]

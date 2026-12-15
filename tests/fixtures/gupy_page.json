@@ -1,0 +1,68 @@
+{
+ "data": [
+  {
+   "id": 9001,
+   "companyId": 10,
+   "name": "Pessoa Desenvolvedora Python Pleno",
+   "description": "<p>Buscamos pessoa desenvolvedora com <b>Python</b>, Django e PostgreSQL.</p><ul><li>Docker e AWS</li><li>Testes unitários</li></ul><p>Salário: R$ 7.000 a R$ 9.000</p>",
+   "careerPageId": 1,
+   "careerPageName": "Empresa Alfa",
+   "careerPageLogo": "",
+   "type": "vacancy_type_effective",
+   "publishedDate": "2026-12-10T12:00:00.000Z",
+   "applicationDeadline": "2027-01-10T00:00:00.000Z",
+   "isRemoteWork": false,
+   "city": "Belo Horizonte",
+   "state": "Minas Gerais",
+   "country": "Brasil",
+   "jobUrl": "https://alfa.gupy.io/job/9001",
+   "workplaceType": "hybrid",
+   "disabilities": true
+  },
+  {
+   "id": 9002,
+   "companyId": 11,
+   "name": "Engenheiro(a) de Dados Sênior",
+   "description": "Spark, Airflow, dbt, SQL e GCP (BigQuery). Inglês avançado.",
+   "careerPageName": "Beta Bank",
+   "type": "vacancy_legal_entity",
+   "publishedDate": "2026-12-11T09:00:00.000Z",
+   "isRemoteWork": true,
+   "city": "São Paulo",
+   "state": "São Paulo",
+   "jobUrl": "https://beta.gupy.io/job/9002",
+   "workplaceType": "remote"
+  },
+  {
+   "id": 9003,
+   "companyId": 12,
+   "name": "Desenvolvedor de Negócios",
+   "description": "Prospecção de clientes e vendas B2B.",
+   "careerPageName": "Gama Vendas",
+   "type": "vacancy_type_effective",
+   "publishedDate": "2026-12-09T09:00:00.000Z",
+   "city": "Recife",
+   "state": "Pernambuco",
+   "jobUrl": "https://gama.gupy.io/job/9003",
+   "workplaceType": "on-site"
+  },
+  {
+   "id": 9004,
+   "companyId": 13,
+   "name": "Estágio em Desenvolvimento de Software",
+   "description": "Conhecimentos em JavaScript, React e Git.",
+   "careerPageName": "Delta Tech",
+   "type": "vacancy_type_internship",
+   "publishedDate": "2026-12-12T09:00:00.000Z",
+   "city": "Curitiba",
+   "state": "Paraná",
+   "jobUrl": "https://delta.gupy.io/job/9004",
+   "workplaceType": "on-site"
+  }
+ ],
+ "pagination": {
+  "offset": 0,
+  "limit": 10,
+  "total": 4
+ }
+}

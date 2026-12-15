@@ -1,0 +1,55 @@
+{
+ "0-legal-notice": "Remotive API Legal Notice: link back to Remotive",
+ "job-count": 3,
+ "jobs": [
+  {
+   "id": 501,
+   "url": "https://remotive.com/remote-jobs/software-dev/senior-backend-engineer-501",
+   "title": "Senior Backend Engineer (Go)",
+   "company_name": "Omega Cloud",
+   "company_logo": "",
+   "category": "Software Development",
+   "tags": [
+    "golang",
+    "kubernetes",
+    "aws"
+   ],
+   "job_type": "full_time",
+   "publication_date": "2026-12-08T10:00:00",
+   "candidate_required_location": "LATAM",
+   "salary": "$80k - $110k",
+   "description": "<p>We use Golang, Kubernetes, Terraform and AWS. Fluent English required.</p>"
+  },
+  {
+   "id": 502,
+   "url": "https://remotive.com/remote-jobs/data/ml-engineer-502",
+   "title": "Machine Learning Engineer",
+   "company_name": "Sigma AI",
+   "category": "Data",
+   "tags": [
+    "python",
+    "pytorch"
+   ],
+   "job_type": "contract",
+   "publication_date": "2026-12-07T10:00:00",
+   "candidate_required_location": "Worldwide",
+   "salary": "",
+   "description": "Python, PyTorch, MLOps with MLflow, LLMs and RAG. USD 6,000 - 8,000 per month."
+  },
+  {
+   "id": 503,
+   "url": "https://remotive.com/remote-jobs/qa/qa-503",
+   "title": "QA Automation Engineer",
+   "company_name": "Tau Testing",
+   "category": "QA",
+   "tags": [
+    "cypress"
+   ],
+   "job_type": "full_time",
+   "publication_date": "2026-12-06T10:00:00",
+   "candidate_required_location": "Americas",
+   "salary": "",
+   "description": "Cypress, Playwright, JavaScript, CI/CD."
+  }
+ ]
+}

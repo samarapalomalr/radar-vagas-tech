@@ -1,0 +1,134 @@
+# Taxonomia de tecnologias: Categoria → Skill → padrões (regex).
+# Padrões são case-insensitive; os que começam com "cs:" diferenciam maiúsculas
+# (usado em nomes ambíguos como Go, R e C, que também são palavras comuns).
+
+Linguagens:
+  Python: ['\bpython\b']
+  Java: ['\bjava\b(?!\s*script)']
+  JavaScript: ['\bjavascript\b', '\bjs\b', '\becmascript\b']
+  TypeScript: ['\btypescript\b', 'cs:\bTS\b']
+  C#: ['(?<![\w])c#(?!\w)', '\bcsharp\b']
+  C++: ['(?<![\w])c\+\+']
+  C: ['cs:(?<![\w#+.-])C(?=\s*(?:,|/|\)|\be\b|\band\b|\bou\b|\bor\b))', '\blinguagem c\b(?!\s*[#+])']
+  Go: ['\bgolang\b', 'cs:\bGo\b(?!\s+(?:to|above|beyond|ahead|live|further|through|deep|back|for|out|beyond)\b)(?!-)']
+  Rust: ['\brust\b']
+  PHP: ['\bphp\b']
+  Ruby: ['\bruby\b']
+  Kotlin: ['\bkotlin\b']
+  Swift: ['cs:\bSwift\b(?!\s*code)', '\bswiftui\b']
+  Scala: ['\bscala\b']
+  R: ['cs:(?<![\w$.-])R(?=\s*(?:,|/|\)|\be\b|\band\b|\bou\b|\bor\b))', '\brstudio\b', '\blinguagem r\b', '\br language\b']
+  Elixir: ['\belixir\b']
+  Dart: ['\bdart\b']
+  Shell: ['\bbash\b', '\bshell script', '\bpowershell\b']
+
+Front-end:
+  React: ['\breact(?:\.?js)?\b(?!\s*native)']
+  Angular: ['\bangular(?:js)?\b']
+  Vue.js: ['\bvue(?:\.?js)?\b', '\bnuxt']
+  Next.js: ['\bnext\.?js\b']
+  HTML/CSS: ['\bhtml5?\b', '\bcss3?\b']
+  Tailwind: ['\btailwind']
+  Sass: ['\bsass\b', '\bscss\b']
+  Redux: ['\bredux\b']
+
+Back-end:
+  Node.js: ['\bnode\.?js\b', '\bnodejs\b', '\bnode js\b']
+  Django: ['\bdjango\b']
+  Flask: ['\bflask\b']
+  FastAPI: ['\bfastapi\b']
+  Spring: ['\bspring(?:\s*boot)?\b']
+  .NET: ['(?<!\w)\.net\b', '\bdotnet\b', '\basp\.net\b']
+  Laravel: ['\blaravel\b']
+  Rails: ['\brails\b', '\bruby on rails\b']
+  Express: ['\bexpress(?:\.?js)?\b(?=.{0,40}\b(?:node|api|js)\b)']
+  NestJS: ['\bnest\.?js\b']
+  GraphQL: ['\bgraphql\b']
+  APIs REST: ['\brestful\b', '\brest\s*apis?\b', '\bapis?\s+rest(?:ful)?\b']
+  Microsserviços: ['\bmicro-?servi[cç]os\b', '\bmicroservices?\b']
+  Mensageria: ['\brabbitmq\b', '\bsqs\b', '\bmensageria\b']
+
+Mobile:
+  Flutter: ['\bflutter\b']
+  React Native: ['\breact\s*native\b']
+  Android: ['\bandroid\b']
+  iOS: ['\bios\b(?!\w)']
+
+Bancos de dados:
+  SQL: ['\bsql\b', '\bt-?sql\b', '\bpl/?sql\b']
+  PostgreSQL: ['\bpostgre(?:s|sql)?\b']
+  MySQL: ['\bmysql\b', '\bmariadb\b']
+  SQL Server: ['\bsql server\b', '\bmssql\b']
+  Oracle: ['\boracle\b']
+  MongoDB: ['\bmongo(?:db)?\b']
+  Redis: ['\bredis\b']
+  Elasticsearch: ['\belastic\s*search\b', '\bopensearch\b']
+  DynamoDB: ['\bdynamo\s*db\b']
+  Firebase: ['\bfirebase\b']
+  NoSQL: ['\bnosql\b']
+
+Dados & BI:
+  Pandas: ['\bpandas\b']
+  Spark: ['\bspark\b', '\bpyspark\b']
+  Airflow: ['\bairflow\b']
+  dbt: ['\bdbt\b']
+  Databricks: ['\bdatabricks\b']
+  Snowflake: ['\bsnowflake\b']
+  BigQuery: ['\bbig\s*query\b']
+  Kafka: ['\bkafka\b']
+  ETL: ['\betl\b', '\belt\b', '\bpipelines? de dados\b', '\bdata pipelines?\b']
+  Power BI: ['\bpower\s*bi\b']
+  Tableau: ['\btableau\b']
+  Looker: ['\blooker\b']
+  Excel: ['\bexcel\b']
+  Estatística: ['\bestat[ií]stica\b', '\bstatistics?\b']
+
+IA & ML:
+  Machine Learning: ['\bmachine learning\b', '\baprendizado de m[aá]quina\b', '\bml\b']
+  Deep Learning: ['\bdeep learning\b', '\baprendizado profundo\b', '\bredes neurais\b', '\bneural networks?\b']
+  PyTorch: ['\bpytorch\b']
+  TensorFlow: ['\btensorflow\b', '\bkeras\b']
+  Scikit-learn: ['\bscikit[- ]?learn\b', '\bsklearn\b']
+  NLP: ['\bnlp\b', '\bpln\b', '\bprocessamento de linguagem natural\b', '\bnatural language processing\b']
+  Visão Computacional: ['\bvis[aã]o computacional\b', '\bcomputer vision\b', '\bopencv\b']
+  LLMs / IA Generativa: ['\bllms?\b', '\bia generativa\b', '\bgenerative ai\b', '\bgen\s*ai\b', '\bgpt\b', '\bopenai\b', '\bgemini\b']
+  LangChain: ['\blangchain\b', '\blanggraph\b']
+  RAG: ['\brag\b', '\bretrieval[- ]augmented\b']
+  MLOps: ['\bmlops\b', '\bmlflow\b', '\bkubeflow\b']
+
+Cloud:
+  AWS: ['\baws\b', '\bamazon web services\b', '\bec2\b', '\blambda\b(?=.{0,30}\baws\b)']
+  Azure: ['\bazure\b']
+  GCP: ['\bgcp\b', '\bgoogle cloud\b']
+
+DevOps & Infra:
+  Docker: ['\bdocker\b', '\bcontainers?\b']
+  Kubernetes: ['\bkubernetes\b', '\bk8s\b', '\beks\b', '\baks\b', '\bgke\b']
+  Terraform: ['\bterraform\b']
+  Ansible: ['\bansible\b']
+  CI/CD: ['\bci\s*/\s*cd\b', '\bintegra[cç][aã]o cont[ií]nua\b', '\bcontinuous integration\b']
+  GitHub Actions: ['\bgithub actions\b']
+  Jenkins: ['\bjenkins\b']
+  Linux: ['\blinux\b']
+  Git: ['\bgit\b(?!\s*hub|\s*lab)', '\bgithub\b', '\bgitlab\b']
+  Observabilidade: ['\bobservabilidade\b', '\bobservability\b', '\bdatadog\b', '\bgrafana\b', '\bprometheus\b', '\bnew relic\b']
+
+Qualidade & Testes:
+  Testes automatizados: ['\btestes? automatizados?\b', '\bautomated tests?\b', '\btest automation\b', '\bautoma[cç][aã]o de testes\b']
+  Testes unitários: ['\btestes? unit[aá]rios?\b', '\bunit tests?\b', '\bunit testing\b']
+  TDD: ['\btdd\b']
+  Cypress: ['\bcypress\b']
+  Selenium: ['\bselenium\b']
+  Jest: ['\bjest\b']
+  Playwright: ['\bplaywright\b']
+
+Práticas:
+  Scrum/Ágil: ['\bscrum\b', '\bkanban\b', '\b[aá]gil\b', '\bagile\b', '\bmetodologias? [aá]geis\b']
+  Clean Code/SOLID: ['cs:\bSOLID\b', '\bclean code\b', '\bclean architecture\b', '\barquitetura limpa\b']
+  DDD: ['\bddd\b', '\bdomain[- ]driven\b']
+  Design Patterns: ['\bdesign patterns?\b', '\bpadr[oõ]es de projeto\b']
+
+Ferramentas:
+  Jira: ['\bjira\b']
+  Figma: ['\bfigma\b']
+  SAP: ['\bsap\b']

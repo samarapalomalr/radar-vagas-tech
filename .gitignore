@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+data/raw/
+data/*.db-journal
+.streamlit/secrets.toml
+.env
+.DS_Store
